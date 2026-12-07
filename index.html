@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léa Seropian — Online French Coaching for Expats in France</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            creamDark: '#F2EDE4',
+            navy: '#1B263B',
+            navyLight: '#33415C',
+            terracotta: '#C85A32',
+            terracottaDark: '#A84623',
+            sage: '#6B8E78',
+            sageLight: '#EBF0EC',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(27, 38, 59, 0.08)',
+            card: '0 20px 40px -15px rgba(27, 38, 59, 0.1)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-navy font-sans antialiased selection:bg-terracotta/20 selection:text-navy overflow-x-hidden">
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-cream/95 backdrop-blur-md border-b border-navy/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-navy text-cream flex items-center justify-center font-serif text-xl font-semibold tracking-tight group-hover:bg-terracotta transition-colors">
+            LS
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-semibold tracking-tight text-navy block leading-none">Léa Seropian</span>
+            <span class="text-[11px] uppercase tracking-widest text-navyLight font-medium">French for Expats</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navyLight">
+          <a href="#expat-focus" class="hover:text-terracotta transition-colors">Expat Focus</a>
+          <a href="#about" class="hover:text-terracotta transition-colors">About Léa</a>
+          <a href="#lessons" class="hover:text-terracotta transition-colors">Lessons &amp; Pricing</a>
+          <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
+          <a href="#faq" class="hover:text-terracotta transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal('25-Min Free Consultation')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracottaDark transition-all shadow-sm hover:shadow cursor-pointer">
+            Book Free Consultation
+          </button>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-navy/15 text-navy hover:bg-creamDark transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-navy/10 px-4 pt-2 pb-6 space-y-3">
+      <a href="#expat-focus" class="block py-2 text-base font-medium text-navy hover:text-terracotta mobile-link">Expat Focus</a>
+      <a href="#about" class="block py-2 text-base font-medium text-navy hover:text-terracotta mobile-link">About Léa</a>
+      <a href="#lessons" class="block py-2 text-base font-medium text-navy hover:text-terracotta mobile-link">Lessons &amp; Pricing</a>
+      <a href="#reviews" class="block py-2 text-base font-medium text-navy hover:text-terracotta mobile-link">Reviews</a>
+      <a href="#faq" class="block py-2 text-base font-medium text-navy hover:text-terracotta mobile-link">FAQ</a>
+      <div class="pt-2">
+        <button onclick="openBookingModal('25-Min Free Consultation')" class="w-full py-3 rounded-full bg-terracotta text-white font-semibold text-sm shadow-sm">
+          Book Free Consultation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight text-sage text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            1-on-1 Online Coaching for Expats in France
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-semibold text-navy leading-[1.08] tracking-tight">
+            Feel truly at home in France—<span class="italic text-terracotta font-normal">beyond</span> the textbook.
+          </h1>
+
+          <p class="text-base sm:text-lg text-navyLight leading-relaxed max-w-2xl">
+            Stop freezing at the prefecture, smiling silently through French dinner parties, or relying on translation apps. With <strong class="text-navy font-semibold">6+ years of specialized online teaching</strong>, I help English-speaking expats speak natural, confident French for real life in France.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <button onclick="openBookingModal('25-Min Free Consultation')" class="px-7 py-4 rounded-full bg-terracotta text-white font-semibold text-base hover:bg-terracottaDark transition-all shadow-card text-center cursor-pointer">
+              Book Your Free 25-Min Discovery Call
+            </button>
+            <a href="#lessons" class="px-7 py-4 rounded-full border border-navy/20 text-navy font-semibold text-base hover:bg-creamDark transition-all text-center">
+              Explore Lesson Plans
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-navy/10 max-w-xl">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">6+ Years</p>
+              <p class="text-xs sm:text-sm text-navyLight">Teaching expats online</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">100% Online</p>
+              <p class="text-xs sm:text-sm text-navyLight">Flexible via Zoom / Meet</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">4,500+</p>
+              <p class="text-xs sm:text-sm text-navyLight">Tailored 1-on-1 hours</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Visual / Real-Life Phrase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-navy/10">
+            <!-- Decorative Badge -->
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Real-Life Expat Switch</span>
+              <span class="px-3 py-1 rounded-full bg-creamDark text-navy text-xs font-medium">Interactive Preview</span>
+            </div>
+
+            <!-- Scenario Switcher Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6" id="phraseTabs">
+              <button onclick="switchPhrase(0)" class="phrase-tab active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition-all cursor-pointer">
+                At the Bakery / Café
+              </button>
+              <button onclick="switchPhrase(1)" class="phrase-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-navyLight hover:text-navy transition-all cursor-pointer">
+                Préfecture &amp; Admin
+              </button>
+              <button onclick="switchPhrase(2)" class="phrase-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-navyLight hover:text-navy transition-all cursor-pointer">
+                Dinner with Locals
+              </button>
+            </div>
+
+            <!-- Comparison Box -->
+            <div id="phraseDisplay" class="space-y-4">
+              <div class="p-4 rounded-2xl bg-cream border border-navy/10">
+                <div class="flex items-center justify-between text-xs text-navyLight mb-1">
+                  <span>❌ What textbooks teach you:</span>
+                  <span class="italic">Sounds stiff</span>
+                </div>
+                <p id="textbookPhrase" class="font-serif text-xl text-navyLight line-through decoration-terracotta/50">
+                  "Je voudrais acheter une baguette, s'il vous plaît."
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-sageLight/70 border border-sage/30">
+                <div class="flex items-center justify-between text-xs text-sage font-semibold mb-1.5">
+                  <span>✓ How French locals actually say it:</span>
+                  <span>Natural &amp; warm</span>
+                </div>
+                <p id="localPhrase" class="font-serif text-2xl font-semibold text-navy mb-2">
+                  "Bonjour ! Je vais vous prendre une tradition bien cuite, s'il vous plaît."
+                </p>
+                <p id="phraseNote" class="text-xs text-navyLight leading-relaxed">
+                  <strong>Cultural tip:</strong> Always lead with "Bonjour" before anything else—and asking for a "tradition" immediately signals you know good bread.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Teacher Micro-Card -->
+            <div class="mt-6 pt-5 border-t border-navy/10 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=80"
+                     onerror="this.src='https://placehold.co/160x160/1B263B/FAF8F5?text=LS'"
+                     alt="Léa Seropian — Native French Coach"
+                     class="w-12 h-12 rounded-full object-cover border-2 border-terracotta/30" />
+                <div>
+                  <p class="text-sm font-semibold text-navy">Léa Seropian</p>
+                  <p class="text-xs text-navyLight">Native French Speaker • 6+ Yrs Online</p>
+                </div>
+              </div>
+              <button onclick="openBookingModal('25-Min Free Consultation')" class="text-xs font-semibold text-terracotta hover:underline cursor-pointer">
+                Try a session →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain Points & Solutions ("Why Expats Choose These Lessons") -->
+  <section id="expat-focus" class="py-20 bg-creamDark/60 border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Built for Your Reality in France</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy mt-3 mb-4">
+          Living in France is wonderful—until you have to explain yourself in French.
+        </h2>
+        <p class="text-navyLight text-base sm:text-lg">
+          Apps teach you how to order a croissant. My lessons prepare you for the real conversations that shape your life, career, and friendships here.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-navy/5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Bureaucracy &amp; Daily Admin</h3>
+            <p class="text-sm text-navyLight leading-relaxed">
+              Role-play phone calls with CPAM, banks, landlords, and the Préfecture before you make them—so you handle paperwork calmly without switching to English.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-navy/10 text-xs font-semibold text-sage">
+            ✓ Real scripts &amp; polite insistence phrases
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-navy/5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sage/15 text-sage flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Social Fluency &amp; Dinner Parties</h3>
+            <p class="text-sm text-navyLight leading-relaxed">
+              Follow fast-paced group banter, understand colloquial expressions (<em>argot</em> &amp; everyday shortcuts), and express your humor and personality effortlessly.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-navy/10 text-xs font-semibold text-sage">
+            ✓ Listening comprehension at native speed
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-navy/5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Healthcare, School &amp; Home</h3>
+            <p class="text-sm text-navyLight leading-relaxed">
+              Whether explaining symptoms to a French doctor, speaking with your child's teacher, or managing renovation artisans, gain the exact vocabulary you need.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-navy/10 text-xs font-semibold text-sage">
+            ✓ Custom glossaries tailored to your week
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-navy/5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Career &amp; Residency Exams</h3>
+            <p class="text-sm text-navyLight leading-relaxed">
+              Thrive in French workplace meetings, prepare for job interviews, or pass your DELF B1/B2 and naturalization interviews with structured guidance.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-navy/10 text-xs font-semibold text-sage">
+            ✓ High success rate for B1/B2 &amp; citizenship
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Teacher Section -->
+  <section id="about" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Portrait & Credentials Card -->
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <div class="rounded-3xl overflow-hidden shadow-card border border-navy/10 bg-creamDark">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80"
+                   onerror="this.src='https://placehold.co/600x720/F2EDE4/1B263B?text=L%C3%A9a+Seropian+-+French+Coach'"
+                   alt="Léa Seropian, Native French Coach"
+                   class="w-full h-[460px] object-cover object-top" />
+            </div>
+            <!-- Floating Experience Badge -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-navy text-cream p-6 rounded-2xl shadow-card max-w-xs">
+              <p class="font-serif text-3xl font-semibold text-terracotta">6+ Years</p>
+              <p class="text-sm font-medium mt-1">Native French speaker helping international expats thrive across France.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio & Methodology -->
+        <div class="lg:col-span-7 space-y-6 lg:pl-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Meet Your Coach</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy leading-tight">
+            Bonjour, I’m Léa—your linguistic partner for life in France.
+          </h2>
+          <p class="text-navyLight text-base sm:text-lg leading-relaxed">
+            As a native French speaker, I have spent more than six years working exclusively online with expats, remote professionals, retirees, and international families who have made France their home—from Paris and Lyon to Bordeaux, Nice, and quiet villages in the Dordogne.
+          </p>
+          <p class="text-navyLight text-base leading-relaxed">
+            With flexible online scheduling tailored to French time zones (CET), fitting morning, lunchtime, or evening lessons around your week is effortless. Having navigated cross-cultural life myself, I understand the quiet exhaustion of translating every thought before speaking—combining <strong class="text-navy font-semibold">rigorous pedagogical structure</strong> with <strong class="text-navy font-semibold">warm, judgment-free conversation</strong> rooted in your daily life in France.
+          </p>
+
+          <!-- 3 Pillars of Her Method -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-creamDark/70 border border-navy/10">
+              <p class="font-serif text-xl font-bold text-navy mb-1">01. Personal Roadmap</p>
+              <p class="text-xs text-navyLight leading-relaxed">No generic textbooks. Every lesson is built around your level, lifestyle, and goals.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-creamDark/70 border border-navy/10">
+              <p class="font-serif text-xl font-bold text-navy mb-1">02. Active Speaking</p>
+              <p class="text-xs text-navyLight leading-relaxed">You speak 70%+ of every session with gentle, real-time corrections and natural alternatives.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-creamDark/70 border border-navy/10">
+              <p class="font-serif text-xl font-bold text-navy mb-1">03. Shared Notes</p>
+              <p class="text-xs text-navyLight leading-relaxed">Receive a clean digital recap after each lesson with new vocabulary, audio tips, and light practice.</p>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-navyLight">
+            <span class="flex items-center gap-2"><span class="text-sage font-bold">✓</span> Native French Speaker • Master's in FLE</span>
+            <span class="flex items-center gap-2"><span class="text-sage font-bold">✓</span> Fluent in English &amp; Flexible CET Scheduling</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lessons & Packages Section with Interactive Currency & Level Selector -->
+  <section id="lessons" class="py-20 bg-creamDark/60 border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Tailored 1-on-1 Online Coaching</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy mt-3">
+            Flexible programs designed around your life in France.
+          </h2>
+        </div>
+
+        <!-- Currency Switcher -->
+        <div class="inline-flex items-center p-1.5 rounded-full bg-white border border-navy/15 shadow-soft self-start md:self-auto">
+          <span class="text-xs font-medium text-navyLight px-3">Currency:</span>
+          <button onclick="setCurrency('EUR')" id="curr-EUR" class="curr-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition-all cursor-pointer">€ EUR</button>
+          <button onclick="setCurrency('GBP')" id="curr-GBP" class="curr-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-navyLight hover:text-navy transition-all cursor-pointer">£ GBP</button>
+          <button onclick="setCurrency('USD')" id="curr-USD" class="curr-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-navyLight hover:text-navy transition-all cursor-pointer">$ USD</button>
+        </div>
+      </div>
+
+      <!-- Packages Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Plan 1: Conversational & Life Integration -->
+        <div class="bg-white rounded-3xl p-8 shadow-soft border border-navy/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-semibold">Most Popular for Daily Life</span>
+              <span class="text-xs text-navyLight font-medium">Levels A2 – C1</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-navy mb-2">Expat Life &amp; Fluency</h3>
+            <p class="text-sm text-navyLight leading-relaxed mb-6">
+              Weekly 1-on-1 coaching to build effortless spoken confidence, sharpen grammar in context, and master everyday French culture.
+            </p>
+            <div class="mb-6 pb-6 border-b border-navy/10">
+              <div class="flex items-baseline gap-1">
+                <span class="font-serif text-4xl font-bold text-navy price-val" data-eur="48" data-gbp="41" data-usd="52">€48</span>
+                <span class="text-sm text-navyLight">/ 55-min lesson</span>
+              </div>
+              <p class="text-xs text-sage font-medium mt-1">Billed in flexible 5- or 10-lesson packs</p>
+            </div>
+            <ul class="space-y-3 text-sm text-navyLight mb-8">
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>100% personalized conversation &amp; pronunciation</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Real-world roleplay (doctors, neighbors, admin)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Shared Notion/Google Doc recap after each session</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Free rescheduling up to 24 hours before</span></li>
+            </ul>
+          </div>
+          <button onclick="openBookingModal('Expat Life & Fluency (55 min)')" class="w-full py-3.5 rounded-full border-2 border-navy text-navy font-semibold text-sm hover:bg-navy hover:text-white transition-all cursor-pointer">
+            Select Expat Fluency
+          </button>
+        </div>
+
+        <!-- Plan 2: Intensive Expat Kickstart (Featured) -->
+        <div class="bg-navy text-cream rounded-3xl p-8 shadow-card border-2 border-terracotta flex flex-col justify-between relative">
+          <div class="absolute -top-3.5 right-8 px-4 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tracking-wide uppercase">
+            Best Value • 10-Session Pack
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-white/10 text-cream text-xs font-semibold">Accelerated Progress</span>
+              <span class="text-xs text-cream/70 font-medium">Levels A1 – B2</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-white mb-2">Intensive Expat Kickstart</h3>
+            <p class="text-sm text-cream/80 leading-relaxed mb-6">
+              Ideal for newcomers to France or anyone ready to break through a frustrating plateau in 5 to 10 weeks with twice-weekly momentum.
+            </p>
+            <div class="mb-6 pb-6 border-b border-white/15">
+              <div class="flex items-baseline gap-2">
+                <span class="font-serif text-4xl font-bold text-white price-val" data-eur="440" data-gbp="375" data-usd="475">€440</span>
+                <span class="text-sm text-cream/75">/ 10 lessons (<span class="price-unit" data-eur="€44" data-gbp="£37.50" data-usd="$47.50">€44</span> each)</span>
+              </div>
+              <p class="text-xs text-terracotta font-semibold mt-1">Save 10% + priority calendar booking</p>
+            </div>
+            <ul class="space-y-3 text-sm text-cream/90 mb-8">
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>10 × 55-minute private online coaching sessions</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Custom "Survival &amp; Confidence" dossier for your city</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>WhatsApp voice-note check-ins between lessons</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Valid for 4 months at your own pace</span></li>
+            </ul>
+          </div>
+          <button onclick="openBookingModal('Intensive Expat Kickstart (10-Pack)')" class="w-full py-3.5 rounded-full bg-terracotta text-white font-semibold text-sm hover:bg-terracottaDark transition-all shadow-md cursor-pointer">
+            Start with Free Consultation
+          </button>
+        </div>
+
+        <!-- Plan 3: Professional & DELF/Citizenship Prep -->
+        <div class="bg-white rounded-3xl p-8 shadow-soft border border-navy/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-creamDark text-navy text-xs font-semibold">Goal-Oriented</span>
+              <span class="text-xs text-navyLight font-medium">Levels B1 – C2</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-navy mb-2">Career, DELF &amp; Citizenship</h3>
+            <p class="text-sm text-navyLight leading-relaxed mb-6">
+              Targeted preparation for French residency/naturalization interviews, DELF B1/B2 certification, or leading meetings in a French company.
+            </p>
+            <div class="mb-6 pb-6 border-b border-navy/10">
+              <div class="flex items-baseline gap-1">
+                <span class="font-serif text-4xl font-bold text-navy price-val" data-eur="52" data-gbp="44" data-usd="56">€52</span>
+                <span class="text-sm text-navyLight">/ 55-min lesson</span>
+              </div>
+              <p class="text-xs text-sage font-medium mt-1">Includes mock interviews &amp; writing feedback</p>
+            </div>
+            <ul class="space-y-3 text-sm text-navyLight mb-8">
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Official DELF/DALF &amp; Préfecture interview simulations</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>French business etiquette, presentations &amp; emails</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Structured grammar refinement &amp; nuance</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">✓</span><span>Detailed feedback on written assignments</span></li>
+            </ul>
+          </div>
+          <button onclick="openBookingModal('Career, DELF & Citizenship Prep')" class="w-full py-3.5 rounded-full border-2 border-navy text-navy font-semibold text-sm hover:bg-navy hover:text-white transition-all cursor-pointer">
+            Select Exam &amp; Career Prep
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Expat Testimonials Section -->
+  <section id="reviews" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stories from Expats Across France</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy mt-3 mb-4">
+          Real breakthroughs from people living your exact adventure.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Review 1 -->
+        <div class="bg-white rounded-3xl p-8 shadow-soft border border-navy/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-terracotta mb-4 text-sm">
+              ★★★★★
+            </div>
+            <p class="font-serif text-xl italic text-navy leading-relaxed mb-6">
+              "After two years in Paris, I still panicked whenever the phone rang. Within three months with Léa, I negotiated our apartment lease renewal entirely in French and finally joined my neighborhood running club."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-navy/10">
+            <div class="w-10 h-10 rounded-full bg-sageLight text-sage font-serif font-bold flex items-center justify-center">
+              HL
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-navy">Hannah &amp; Mark L.</p>
+              <p class="text-xs text-navyLight">Moved from London → Paris (11e)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white rounded-3xl p-8 shadow-soft border border-navy/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-terracotta mb-4 text-sm">
+              ★★★★★
+            </div>
+            <p class="font-serif text-xl italic text-navy leading-relaxed mb-6">
+              "Léa has a rare gift: she explains French grammar with crystal clarity in English, then immediately gets you using it in natural conversation. I passed my DELF B1 on the first try for my multi-year residency card."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-navy/10">
+            <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta font-serif font-bold flex items-center justify-center">
+              DR
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-navy">David R.</p>
+              <p class="text-xs text-navyLight">Moved from Toronto → Bordeaux</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white rounded-3xl p-8 shadow-soft border border-navy/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-terracotta mb-4 text-sm">
+              ★★★★★
+            </div>
+            <p class="font-serif text-xl italic text-navy leading-relaxed mb-6">
+              "We bought an old stone house in the Luberon and needed to talk to plumbers, electricians, and the mairie. Léa tailored every single lesson to our renovation and village life. Worth every cent."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-navy/10">
+            <div class="w-10 h-10 rounded-full bg-navy/10 text-navy font-serif font-bold flex items-center justify-center">
+              SC
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-navy">Sarah C.</p>
+              <p class="text-xs text-navyLight">Moved from Seattle → Provence</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Booking / Discovery Call Section -->
+  <section id="book" class="py-20 bg-navy text-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white text-navy rounded-3xl p-8 sm:p-12 shadow-card">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold uppercase tracking-wider">
+              No Obligation • 100% Free
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-tight">
+              Book your free 25-minute discovery call.
+            </h2>
+            <p class="text-sm text-navyLight leading-relaxed">
+              Let’s chat (in English and a little French!) about your life in France, assess your current comfort level, and map out a realistic plan to get you speaking with ease.
+            </p>
+            <ul class="space-y-3 text-sm text-navy pt-2">
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span> Friendly, zero-pressure level check</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span> Custom learning roadmap for your goals</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span> Conducted via Zoom or Google Meet</li>
+            </ul>
+          </div>
+
+          <!-- Right Interactive Form -->
+          <div class="lg:col-span-7">
+            <form id="inlineBookingForm" onsubmit="handleBookingSubmit(event, 'inline')" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy mb-1.5">Your Name *</label>
+                  <input type="text" required placeholder="e.g., Emily Parker" class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/50 text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy mb-1.5">Email Address *</label>
+                  <input type="email" required placeholder="emily@example.com" class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/50 text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy mb-1.5">Current French Level</label>
+                  <select class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/50 text-sm focus:outline-none focus:border-terracotta">
+                    <option>A1 – Beginner (Basic phrases)</option>
+                    <option selected>A2 – Elementary (Can get by, struggle to speak)</option>
+                    <option>B1 – Intermediate (Conversational, want fluency)</option>
+                    <option>B2/C1 – Upper Intermediate / Advanced</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy mb-1.5">Primary Expat Goal</label>
+                  <select class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/50 text-sm focus:outline-none focus:border-terracotta">
+                    <option>Daily Life, Admin &amp; Errands in France</option>
+                    <option>Social Fluency &amp; Making French Friends</option>
+                    <option>DELF B1/B2 or Citizenship Interview</option>
+                    <option>Working in a French Environment</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1.5">Where in France are you based &amp; preferred times? (CET)</label>
+                <input type="text" placeholder="e.g., Living in Lyon, mornings or Tuesday/Thursday evenings" class="w-full px-4 py-3 rounded-xl border border-navy/20 bg-cream/50 text-sm focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-terracotta text-white font-semibold text-sm hover:bg-terracottaDark transition-all shadow-md cursor-pointer">
+                Request Free 25-Minute Consultation
+              </button>
+            </form>
+
+            <!-- Inline Confirmation Box (Hidden initially) -->
+            <div id="inlineConfirmation" class="hidden p-6 rounded-2xl bg-sageLight border border-sage/30 text-navy space-y-3">
+              <div class="flex items-center gap-2 text-sage font-bold text-base">
+                <span>✓</span> Merci ! Your consultation request is received.
+              </div>
+              <p class="text-sm text-navyLight leading-relaxed">
+                Léa will email you within 24 hours with a direct Zoom link and two time slots matching your availability in France.
+              </p>
+              <button onclick="resetForm('inline')" class="text-xs font-semibold text-terracotta hover:underline cursor-pointer">
+                Submit another inquiry
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion & Footer -->
+  <footer id="faq" class="bg-cream pt-20 pb-12 border-t border-navy/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Common Questions</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy mt-2">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy text-base cursor-pointer">
+            <span>I get nervous speaking French. Will the lessons be entirely in French?</span>
+            <span class="faq-icon text-terracotta text-xl font-normal">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-navyLight leading-relaxed">
+            Not at all! Because I speak fluent English, we use a smart, supportive balance. At A1–A2 levels, I explain tricky grammar or cultural nuances in English so you never feel lost, while gradually increasing your French speaking time in a calm, encouraging environment.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy text-base cursor-pointer">
+            <span>How are online lessons structured and what tools do we use?</span>
+            <span class="faq-icon text-terracotta text-xl font-normal">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-navyLight leading-relaxed">
+            We meet via Zoom or Google Meet. During each 55-minute session, we share a live interactive document where I type corrections, new phrases, and pronunciation notes in real time. After the lesson, you keep full access to your organized study hub.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy text-base cursor-pointer">
+            <span>Can we prepare for a specific upcoming event (doctor visit, Préfecture, job interview)?</span>
+            <span class="faq-icon text-terracotta text-xl font-normal">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-navyLight leading-relaxed">
+            Yes! Many of my students message me a day or two before an important appointment or dinner party, and we dedicate part of our lesson to practicing the exact vocabulary, questions, and polite responses you will need.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-2xl border border-navy/10 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy text-base cursor-pointer">
+            <span>What is your cancellation policy if my schedule changes?</span>
+            <span class="faq-icon text-terracotta text-xl font-normal">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-navyLight leading-relaxed">
+            Life in France can be unpredictable! You can reschedule or cancel any session free of charge up to 24 hours in advance using your personal booking link.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-navy/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navyLight">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-lg font-semibold text-navy">Léa Seropian</span>
+        <span>• Native French Coach • 100% Online Lessons for Expats in France (6+ Years)</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span>Flexible Online Scheduling (CET)</span>
+        <a href="mailto:bonjour@leaseropian-french.fr" class="hover:text-terracotta transition-colors">bonjour@leaseropian-french.fr</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-card relative animate-fadeIn">
+      <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-creamDark text-navy flex items-center justify-center hover:bg-terracotta hover:text-white transition-colors cursor-pointer">
+        ✕
+      </button>
+
+      <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Free 25-Min Discovery Call</span>
+      <h3 class="font-serif text-3xl font-semibold text-navy mt-1 mb-2">Let’s start your French journey.</h3>
+      <p id="modalSelectedPlan" class="text-xs font-medium text-sage bg-sageLight inline-block px-3 py-1 rounded-full mb-5">
+        Selected: 25-Min Free Consultation
+      </p>
+
+      <form id="modalBookingForm" onsubmit="handleBookingSubmit(event, 'modal')" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">Full Name *</label>
+          <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-navy/20 bg-cream/40 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1">Email Address *</label>
+          <input type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-navy/20 bg-cream/40 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Current Level</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-cream/40 text-sm focus:outline-none focus:border-terracotta">
+              <option>A1 – Beginner</option>
+              <option selected>A2 – Elementary</option>
+              <option>B1 – Intermediate</option>
+              <option>B2/C1 – Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">City in France</label>
+            <input type="text" placeholder="e.g., Paris, Nice, Lyon" class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-cream/40 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta text-white font-semibold text-sm hover:bg-terracottaDark transition-all shadow-md cursor-pointer mt-2">
+          Confirm Free Consultation Request
+        </button>
+      </form>
+
+      <div id="modalConfirmation" class="hidden p-5 rounded-2xl bg-sageLight border border-sage/30 text-navy space-y-3 mt-2">
+        <p class="font-semibold text-sage">✓ Merci beaucoup ! Request sent to Léa.</p>
+        <p class="text-sm text-navyLight">Check your inbox shortly for available Zoom slots tailored to your French time zone.</p>
+        <button onclick="closeBookingModal()" class="w-full py-2.5 rounded-full bg-navy text-white text-xs font-semibold cursor-pointer">
+          Back to Website
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Hero Interactive Phrase Switcher
+    const phrases = [
+      {
+        textbook: '"Je voudrais acheter une baguette, s\'il vous plaît."',
+        local: '"Bonjour ! Je vais vous prendre une tradition bien cuite, s\'il vous plaît."',
+        note: 'Cultural tip: Always lead with "Bonjour" before anything else—and asking for a "tradition" immediately signals you know good bread.'
+      },
+      {
+        textbook: '"Pouvez-vous m\'aider avec mon dossier administratif ?"',
+        local: '"Bonjour Madame, je me permets de vous solliciter pour faire le point sur mon dossier."',
+        note: 'Cultural tip: Softening your request with "je me permets de..." unlocks warmer, far more helpful responses at the Préfecture or bank.'
+      },
+      {
+        textbook: '"C\'est très délicieux, merci beaucoup pour le dîner."',
+        local: '"C\'est un vrai régal, merci infiniment pour cet accueil !"',
+        note: 'Cultural tip: "Un vrai régal" sounds genuinely French and celebratory—never use "délicieux" in a stiff textbook tone.'
+      }
+    ];
+
+    function switchPhrase(index) {
+      const tabs = document.querySelectorAll('.phrase-tab');
+      tabs.forEach((tab, idx) => {
+        if (idx === index) {
+          tab.classList.remove('bg-creamDark', 'text-navyLight');
+          tab.classList.add('bg-navy', 'text-white');
+        } else {
+          tab.classList.remove('bg-navy', 'text-white');
+          tab.classList.add('bg-creamDark', 'text-navyLight');
+        }
+      });
+
+      document.getElementById('textbookPhrase').textContent = phrases[index].textbook;
+      document.getElementById('localPhrase').textContent = phrases[index].local;
+      document.getElementById('phraseNote').innerHTML = '<strong>Cultural tip:</strong> ' + phrases[index].note.replace('Cultural tip: ', '');
+    }
+
+    // 3. Currency Toggle for Pricing
+    const currencySymbols = { EUR: '€', GBP: '£', USD: '$' };
+    function setCurrency(curr) {
+      document.querySelectorAll('.curr-btn').forEach(btn => {
+        btn.classList.remove('bg-navy', 'text-white');
+        btn.classList.add('text-navyLight');
+      });
+      const activeBtn = document.getElementById('curr-' + curr);
+      activeBtn.classList.remove('text-navyLight');
+      activeBtn.classList.add('bg-navy', 'text-white');
+
+      document.querySelectorAll('.price-val').forEach(el => {
+        const val = el.getAttribute('data-' + curr.toLowerCase());
+        el.textContent = currencySymbols[curr] + val;
+      });
+
+      document.querySelectorAll('.price-unit').forEach(el => {
+        el.textContent = el.getAttribute('data-' + curr.toLowerCase());
+      });
+    }
+
+    // 4. FAQ Accordion
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+      const isHidden = answer.classList.contains('hidden');
+
+      // Close all others for clean UX
+      document.querySelectorAll('.faq-answer').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.faq-icon').forEach(el => el.textContent = '+');
+
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    // 5. Booking Modal & Form Handling
+    const modal = document.getElementById('bookingModal');
+    function openBookingModal(planName) {
+      document.getElementById('modalSelectedPlan').textContent = 'Selected: ' + planName;
+      document.getElementById('modalBookingForm').classList.remove('hidden');
+      document.getElementById('modalConfirmation').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBookingModal();
+    });
+
+    function handleBookingSubmit(event, source) {
+      event.preventDefault();
+      if (source === 'inline') {
+        document.getElementById('inlineBookingForm').classList.add('hidden');
+        document.getElementById('inlineConfirmation').classList.remove('hidden');
+      } else {
+        document.getElementById('modalBookingForm').classList.add('hidden');
+        document.getElementById('modalConfirmation').classList.remove('hidden');
+      }
+    }
+
+    function resetForm(source) {
+      if (source === 'inline') {
+        document.getElementById('inlineBookingForm').reset();
+        document.getElementById('inlineBookingForm').classList.remove('hidden');
+        document.getElementById('inlineConfirmation').classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
