@@ -10,6 +10,249 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Built-in Visual Editor (?edit=1 or Cmd/Ctrl + E) with Multi-Edit Draft Persistence -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let isEditing = params.get('edit') === '1';
+      let currentPhraseIdx = 0;
+      const DRAFT_KEY = 'parlezwithlea_draft_v1';
+
+      // Restore saved browser draft if one exists so multi-session edits are never lost
+      function restoreDraftIfAvailable() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const draft = JSON.parse(raw);
+
+          if (draft.fields) {
+            Object.entries(draft.fields).forEach(([selectorId, htmlVal]) => {
+              const el = document.querySelector(`[data-cms-id="${selectorId}"]`);
+              if (el) el.innerHTML = htmlVal;
+            });
+          }
+          if (Array.isArray(draft.phrases) && typeof phrases !== 'undefined') {
+            draft.phrases.forEach((item, idx) => {
+              if (phrases[idx]) Object.assign(phrases[idx], item);
+            });
+            if (typeof switchPhrase === 'function') switchPhrase(currentPhraseIdx);
+          }
+        } catch (err) {
+          console.warn('Could not restore draft:', err);
+        }
+      }
+
+      // Assign stable IDs to editable elements so drafts match reliably across reloads
+      function assignCmsIds() {
+        const selectors = 'h1, h2, h3, p, li span:last-child, .phrase-tab, .price-val, footer a, footer span';
+        let counter = 0;
+        document.querySelectorAll(selectors).forEach((el) => {
+          if (el.closest('#bookingModal') || el.closest('form') || el.closest('#cms-toolbar')) return;
+          if (el.children.length > 0 && !el.matches('h1, h2, p')) return;
+          if (!el.getAttribute('data-cms-id')) {
+            el.setAttribute('data-cms-id', 'cms_' + (counter++));
+          }
+        });
+      }
+
+      const origSwitchPhrase = window.switchPhrase;
+      window.switchPhrase = function (index) {
+        if (isEditing) saveCurrentPhraseEdits();
+        currentPhraseIdx = index;
+        origSwitchPhrase(index);
+        if (isEditing) makePhraseCardEditable();
+        saveDraftToBrowser();
+      };
+
+      function saveCurrentPhraseEdits() {
+        if (typeof phrases === 'undefined' || !phrases[currentPhraseIdx]) return;
+        const activeTab = document.querySelectorAll('.phrase-tab')[currentPhraseIdx];
+        if (activeTab) {
+          phrases[currentPhraseIdx]._tabLabel = activeTab.textContent.trim();
+        }
+        const tb = document.getElementById('textbookPhrase');
+        const loc = document.getElementById('localPhrase');
+        const note = document.getElementById('phraseNote');
+        if (tb) phrases[currentPhraseIdx].textbook = tb.textContent.trim();
+        if (loc) phrases[currentPhraseIdx].local = loc.textContent.trim();
+        if (note) {
+          const noteText = note.textContent.trim();
+          phrases[currentPhraseIdx].note = noteText.startsWith('Cultural tip:')
+            ? noteText
+            : 'Cultural tip: ' + noteText;
+        }
+      }
+
+      function makePhraseCardEditable() {
+        ['textbookPhrase', 'localPhrase', 'phraseNote'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute('contenteditable', 'true');
+            el.classList.add('cms-editable');
+          }
+        });
+      }
+
+      function syncPriceAttributes(el) {
+        const num = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+        if (!isNaN(num) && num > 0) {
+          el.setAttribute('data-eur', Math.round(num));
+          el.setAttribute('data-gbp', Math.round(num * 0.85));
+          el.setAttribute('data-usd', Math.round(num * 1.08));
+          const unitSpan = el.parentElement && el.parentElement.querySelector('.price-unit');
+          if (unitSpan) {
+            const perLesson = (num / 10).toFixed(2).replace(/\.00$/, '');
+            const gbpUnit = ((num * 0.85) / 10).toFixed(2).replace(/\.00$/, '');
+            const usdUnit = ((num * 1.08) / 10).toFixed(2).replace(/\.00$/, '');
+            unitSpan.setAttribute('data-eur', '€' + perLesson);
+            unitSpan.setAttribute('data-gbp', '£' + gbpUnit);
+            unitSpan.setAttribute('data-usd', '$' + usdUnit);
+            unitSpan.textContent = '€' + perLesson;
+          }
+        }
+      }
+
+      function saveDraftToBrowser(showStatus = false) {
+        try {
+          saveCurrentPhraseEdits();
+          const fields = {};
+          document.querySelectorAll('[data-cms-id]').forEach((el) => {
+            fields[el.getAttribute('data-cms-id')] = el.innerHTML;
+          });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            updatedAt: Date.now(),
+            fields,
+            phrases: typeof phrases !== 'undefined' ? phrases : []
+          }));
+          if (showStatus) {
+            const statusEl = document.getElementById('cms-save-status');
+            if (statusEl) {
+              statusEl.textContent = 'Saved';
+              setTimeout(() => { statusEl.textContent = 'Auto-saving'; }, 1800);
+            }
+          }
+        } catch (err) {
+          console.warn('Draft save failed:', err);
+        }
+      }
+
+      function enableEditMode() {
+        isEditing = true;
+        assignCmsIds();
+        restoreDraftIfAvailable();
+        if (typeof setCurrency === 'function') setCurrency('EUR');
+
+        if (!document.getElementById('cms-editor-style')) {
+          const style = document.createElement('style');
+          style.id = 'cms-editor-style';
+          style.textContent = `
+            .cms-editable {
+              outline: 1.5px dashed rgba(200, 90, 50, 0.55);
+              outline-offset: 3px;
+              border-radius: 4px;
+              transition: outline-color 0.15s, background-color 0.15s;
+              cursor: text;
+            }
+            .cms-editable:hover, .cms-editable:focus {
+              outline: 2px solid #C85A32;
+              background-color: rgba(200, 90, 50, 0.06);
+            }
+          `;
+          document.head.appendChild(style);
+        }
+
+        document.querySelectorAll('[data-cms-id]').forEach((el) => {
+          el.setAttribute('contenteditable', 'true');
+          el.classList.add('cms-editable');
+          el.addEventListener('input', () => {
+            if (el.classList.contains('price-val')) syncPriceAttributes(el);
+            saveDraftToBrowser(false);
+          });
+        });
+
+        makePhraseCardEditable();
+
+        if (!document.getElementById('cms-toolbar')) {
+          const bar = document.createElement('div');
+          bar.id = 'cms-toolbar';
+          bar.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy text-cream px-4 sm:px-5 py-2.5 rounded-full shadow-2xl border border-white/15 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm';
+          bar.innerHTML = `
+            <span class="flex items-center gap-2 font-medium">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></span>
+              <span id="cms-save-status">Auto-saving</span>
+            </span>
+            <button id="cms-save-btn" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors cursor-pointer">
+              Save
+            </button>
+            <button id="cms-download-btn" class="px-4 py-1.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold transition-colors cursor-pointer">
+              Export HTML
+            </button>
+            <button id="cms-reset-btn" class="px-3 py-1.5 rounded-full text-cream/70 hover:text-white text-xs transition-colors cursor-pointer" title="Discard local draft">
+              Reset
+            </button>
+          `;
+          document.body.appendChild(bar);
+
+          document.getElementById('cms-save-btn').addEventListener('click', () => saveDraftToBrowser(true));
+          document.getElementById('cms-download-btn').addEventListener('click', exportCleanHtml);
+          document.getElementById('cms-reset-btn').addEventListener('click', () => {
+            if (confirm('Discard your saved edits and reload the original text?')) {
+              localStorage.removeItem(DRAFT_KEY);
+              window.location.reload();
+            }
+          });
+        }
+      }
+
+      function exportCleanHtml() {
+        saveDraftToBrowser(true);
+        document.querySelectorAll('.price-val').forEach(syncPriceAttributes);
+
+        const clone = document.documentElement.cloneNode(true);
+        const toolbar = clone.querySelector('#cms-toolbar');
+        if (toolbar) toolbar.remove();
+        const editorStyle = clone.querySelector('#cms-editor-style');
+        if (editorStyle) editorStyle.remove();
+
+        clone.querySelectorAll('[contenteditable], [data-cms-id]').forEach((el) => {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('data-cms-id');
+          el.classList.remove('cms-editable');
+        });
+
+        clone.querySelectorAll('script').forEach((sc) => {
+          if (sc.textContent.includes('const phrases = [')) {
+            const cleanPhrases = (typeof phrases !== 'undefined' ? phrases : []).map(({ _tabLabel, ...rest }) => rest);
+            sc.textContent = sc.textContent.replace(
+              /const phrases = \[[\s\S]*?\];/,
+              'const phrases = ' + JSON.stringify(cleanPhrases, null, 6) + ';'
+            );
+          }
+        });
+
+        const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          if (!isEditing) enableEditMode();
+        }
+      });
+
+      if (isEditing) {
+        window.addEventListener('DOMContentLoaded', enableEditMode);
+      }
+    })();
+  </script>
+  
   <script>
     tailwind.config = {
       theme: {
